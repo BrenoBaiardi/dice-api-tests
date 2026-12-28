@@ -6,12 +6,3 @@ services:
       context: https://github.com/BrenoBaiardi/dice-api.git#${DICE_API_REF:-e174f1538776d3976ee1ad9696f3a2ab68fb320e}
     ports:
       - "${DICE_API_PORT:-8000}:8000"
-
-  k6:
-    image: grafana/k6:${K6_VERSION:-2.4.0}
-    profiles: [load]
-    depends_on: [dice-api]
-    environment:
-      BASE_URL: ${K6_BASE_URL:-http://dice-api:8000}
-    volumes:
-      - ./load:/load:ro

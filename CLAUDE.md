@@ -21,15 +21,12 @@ Testes de caixa-preta da dice-api (https://github.com/BrenoBaiardi/dice-api), po
 - RF6: /stats devolve min, max, mean e distribution; com kh/kl retorna 422 e UNSUPPORTED_IN_STATS
 - RNF1: expressão de até 200 caracteres; /roll até 100 dados e 1000 faces; /stats até 20 dados e
   100 faces; constantes até 1000000
-- RNF2: faces com distribuição uniforme
-- RNF3: /roll com p95 abaixo de 50 ms em ambiente local (meta a calibrar)
-- RNF4: respostas conformes ao OpenAPI
+- RNF2: faces com distribuição uniforme; cobertura limitada a d6 e d20 (projeto de demonstração)
 
 ## Estado (2026-12-28)
 
-- Plano aprovado com D1 a D4 (`docs/test-plan.md`). Qui-quadrado e carga adiados.
-- Contrato (C-01 a C-03) aguarda `contract/openapi.json`, que o responsável fornecerá. Não gerar
-  a partir do serviço.
+- Plano aprovado com D1 a D4 (`docs/test-plan.md`).
+- RNF3 (desempenho) e RNF4 (contrato) foram removidos do escopo; não reintroduzir.
 - Ao incluir casos, atualizar `docs/traceability.md`.
 
 ## Comandos

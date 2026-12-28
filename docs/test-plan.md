@@ -1,13 +1,13 @@
 # Plano de testes: dice-api
 
-Status: **aprovado em 2026-12-28**, com D1 a D4. Os casos estatísticos (S-01 a S-05) e de carga
-(L-01 e L-02) estão **adiados**, sem D5 e D6.
+Status: **aprovado em 2026-12-28**, com D1 a D4. No mesmo dia o escopo foi reduzido: RNF3
+(desempenho) e RNF4 (contrato) foram removidos, e RNF2 ficou limitado a d6 e d20.
 
 ## Escopo e oráculo
 
 - Caixa-preta: o serviço é acessado apenas por HTTP. Do repositório dele foram lidos somente
   `README.md` e `openapi.json`.
-- O resultado esperado vem dos requisitos RF1–RF6 e RNF1–RNF4, nunca das respostas da API.
+- O resultado esperado vem dos requisitos RF1–RF6, RNF1 e RNF2, nunca das respostas da API.
 - Valores exatos são calculados pelo próprio teste (aritmética sobre `rolls`, enumeração de
   dados para `/stats`). Não há valores "de ouro" copiados do serviço.
 - Itens marcados com **†** vêm do README ou do OpenAPI, não dos requisitos. Só serão verificados
@@ -23,7 +23,7 @@ requisitos.
 
 | ID | Requisito | Técnica | Entrada | Resultado esperado | Prio. |
 |---|---|---|---|---|---|
-| SMK-01 | RNF4 | Smoke | `GET /health` | 200, `status` = `ok`, `version` não vazia | P1 |
+| SMK-01 | † | Smoke | `GET /health` | 200, `status` = `ok`, `version` não vazia | P1 |
 
 ## RF1: notação NdX e constantes (functional)
 
@@ -95,6 +95,7 @@ multiconjunto); `subtotal` = soma de `kept`; `total` = Σ `sign` × `subtotal`.
 | F-510 | RF5 | Valor de `position` † | `2d6+x` | `position` = 4, o índice (base 0) do caractere inválido | P2 |
 | F-511 | RF5 | Partição † | JSON válido com `Content-Type: text/plain` ou sem cabeçalho | 422 `INVALID_REQUEST` | P3 |
 | F-512 | RF5 | Valor-limite | `0d6` e `1d0` | 422; † `INVALID_DICE_COUNT` e `INVALID_FACES` | P1 |
+| F-513 | RF5 | Partição † | Rota inexistente; `GET /roll` | 404 `NOT_FOUND`; 405 `METHOD_NOT_ALLOWED`, formato de erro | P3 |
 | P-501 | RF5 | Fuzzing (Hypothesis) | Textos arbitrários em `expression` | Nunca 5xx; resposta 200 ou 422 no formato de erro | P1 |
 
 ## RF6: /stats
@@ -129,43 +130,24 @@ Nas linhas inválidas: 422 e formato de erro. O código entre parênteses é †
 | F-709 | RNF1 | Limite e limite+1 | `1000000`, `1000001`, `1d6-1000000`, `1d6-1000001`, em ambos os endpoints | 200; 422; 200; 422 (`CONSTANT_TOO_LARGE`) | P1 |
 | F-710 | RNF1, RF5 | Robustez | `999999999999999999999d6`, `1d999999999999999999999` | 422, nunca 5xx | P2 |
 
-## RNF2: uniformidade (statistical) — adiado
+## RNF2: uniformidade (statistical)
+
+Cobertura limitada de propósito, por se tratar de um projeto de demonstração: só d6 e d20 são
+verificados. Outros dados (d2, d100, d1000) ficam sem teste.
 
 Teste qui-quadrado de aderência à distribuição uniforme. Seeds fixas, portanto o resultado é
 determinístico para uma mesma versão. Cada seed gera uma requisição de 100 dados.
 
-Nível de significância: α = 0,01 para a família, com correção de Bonferroni para os 5 casos
-(α = 0,002 por caso). H0: todas as faces têm a mesma probabilidade. Falha se p < 0,002.
+Nível de significância: α = 0,01 para a família, com correção de Bonferroni para os 2 casos
+(α = 0,005 por caso). H0: todas as faces têm a mesma probabilidade. Falha se a estatística passar
+do valor crítico. O teste mede só a frequência das faces, não a independência entre elas.
 
 | ID | Requisito | Técnica | Entrada | Amostra (esperado por face) | Resultado esperado | Prio. |
 |---|---|---|---|---|---|---|
-| S-01 | RNF2 | Qui-quadrado, 1 gl | `100d2`, seeds 1–100 | 10.000 (5.000) | p ≥ 0,002 | P2 |
-| S-02 | RNF2 | Qui-quadrado, 5 gl | `100d6`, seeds 101–400 | 30.000 (5.000) | p ≥ 0,002 | P1 |
-| S-03 | RNF2 | Qui-quadrado, 19 gl | `100d20`, seeds 1001–1300 | 30.000 (1.500) | p ≥ 0,002 | P1 |
-| S-04 | RNF2 | Qui-quadrado, 99 gl | `100d100`, seeds 2001–2500 | 50.000 (500) | p ≥ 0,002 | P2 |
-| S-05 | RNF2 | Qui-quadrado, 999 gl | `100d1000`, seeds 3001–4000 | 100.000 (100) | p ≥ 0,002 | P2 |
+| S-02 | RNF2 | Qui-quadrado, 5 gl | `100d6`, seeds 101–400 | 30.000 (5.000) | χ² ≤ 16,750 | P1 |
+| S-03 | RNF2 | Qui-quadrado, 19 gl | `100d20`, seeds 1001–1300 | 30.000 (1.500) | χ² ≤ 38,582 | P1 |
 
 Todas as faces de 1 a X também devem aparecer, e nenhuma fora desse intervalo.
-
-## RNF3: desempenho (k6, execução manual) — adiado
-
-Perfil proposto: 10 s de aquecimento (descartado) e 60 s a 50 req/s constantes, sem falhas HTTP.
-
-| ID | Requisito | Técnica | Entrada | Resultado esperado | Prio. |
-|---|---|---|---|---|---|
-| L-01 | RNF3 | Carga constante | `/roll` com `4d6kh3+2` | p95 < 50 ms; 0% de falhas | P2 |
-| L-02 | RNF3 | Carga no pior caso | `/roll` com `100d1000` | p95 < 50 ms (se não couber, calibrar a meta e registrar) | P3 |
-
-## RNF4: contrato
-
-| ID | Requisito | Técnica | Entrada | Resultado esperado | Prio. |
-|---|---|---|---|---|---|
-| C-01 | RNF4 | Comparação de contrato | `GET /openapi.json` × `contract/openapi.json` | JSON semanticamente igual | P1 |
-| C-02 | RNF4 | Schemathesis | Operações do contrato aprovado | Status, `Content-Type` e corpo conformes; nenhum 5xx | P1 |
-| C-03 | RNF4, RF5 | Validação de schema | Uma resposta 400 e uma 422 por endpoint | Corpo válido contra `ErrorResponse` | P1 |
-| C-04 | RNF4 | Partição † | Rota inexistente; `GET /roll` | 404 `NOT_FOUND`; 405 `METHOD_NOT_ALLOWED`, formato de erro | P3 |
-
-C-01 a C-03 dependem de você entregar `contract/openapi.json`.
 
 ## Regras do README fora dos requisitos (†)
 
@@ -184,8 +166,7 @@ C-01 a C-03 dependem de você entregar `contract/openapi.json`.
 | D2 | Verificar o valor de `position` (F-510), além da presença? | Aprovado: sim |
 | D3 | Incluir F-801 a F-804 e os outros itens † (tipos estritos, faixa da seed, campos extras, 404/405)? | Aprovado: sim |
 | D4 | "Até 100 dados" é por expressão (soma dos termos) ou por termo? | Aprovado: por expressão |
-| D5 | Adicionar `scipy` à stack para o p-valor do qui-quadrado? | Adiado |
-| D6 | Perfil de carga de RNF3 (50 req/s por 60 s) | Adiado |
+| D5 | Adicionar `scipy` à stack para o p-valor do qui-quadrado? | Não: valores críticos fixos no teste |
 
 ## Divergências entre o OpenAPI e os requisitos
 
@@ -198,7 +179,7 @@ Análise do `openapi.json` do commit `e174f15`, igual ao publicado em `GET /open
 | O3 | Limites de RNF1 ausentes: só `maxLength: 200`. Dados, faces e constantes não aparecem (há só mensagens de exemplo) | RNF1 não é verificável pelo contrato |
 | O4 | Nada descreve a notação de RF1/RF2 (sem `pattern` nem `description` em `expression`) | Cliente não descobre kh/kl pelo contrato |
 | O5 | A restrição de RF6 (kh/kl em `/stats`) aparece só como exemplo de erro | Idem |
-| O6 | Respostas sem restrições: `seed`, faces e `probability` sem mínimo ou máximo; `position` aceita negativos; objetos aceitam campos extras | A validação de schema (RNF4) deixa passar respostas erradas; os testes funcionais cobrem isso |
+| O6 | Respostas sem restrições: `seed`, faces e `probability` sem mínimo ou máximo; `position` aceita negativos; objetos aceitam campos extras | Uma validação só por schema deixaria passar respostas erradas; os testes funcionais cobrem isso |
 | O7 | Nenhuma relação entre status e `code`: qualquer código valida em 400 ou 422 | RF5 precisa de asserção explícita |
 | O8 | 404 e 405 estão no enum `ErrorCode`, mas nenhuma operação os declara | Sem impacto nos requisitos |
 | O9 | `RollResponse` não informa a versão, parte da condição de RF4 | A versão é obtida em `GET /health` |

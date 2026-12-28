@@ -14,7 +14,6 @@ dev = [
     "pytest>=9.2.0",
     "pytest-html>=4.2.0",
     "ruff>=0.17.8",
-    "schemathesis>=4.36.5",
 ]
 
 [tool.uv]
@@ -35,7 +34,6 @@ xfail_strict = true
 markers = [
     "smoke: o serviço está no ar",
     "functional: comportamento dos endpoints",
-    "contract: conformidade com o OpenAPI aprovado",
     "property: propriedades com Hypothesis",
     "statistical: distribuição das faces",
     "rf1: notação NdX e constantes",
@@ -46,8 +44,6 @@ markers = [
     "rf6: /stats",
     "rnf1: limites",
     "rnf2: uniformidade das faces",
-    "rnf3: desempenho",
-    "rnf4: conformidade com o OpenAPI",
 ]
 
 [tool.ruff]

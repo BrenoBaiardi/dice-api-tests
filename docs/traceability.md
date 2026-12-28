@@ -10,12 +10,10 @@ Os casos estão descritos no [plano de testes](test-plan.md).
 | RF2 | 11 | 11 | — |
 | RF3 | 4 | 4 | — |
 | RF4 | 7 | 7 | — |
-| RF5 | 20 | 19 | C-03 |
+| RF5 | 20 | 20 | — |
 | RF6 | 10 | 10 | — |
 | RNF1 | 11 | 11 | — |
-| RNF2 | 5 | 0 | S-01, S-02, S-03, S-04, S-05 |
-| RNF3 | 2 | 0 | L-01, L-02 |
-| RNF4 | 5 | 2 | C-01, C-02, C-03 |
+| RNF2 | 2 | 2 | — |
 
 ## RF1
 
@@ -93,7 +91,7 @@ Os casos estão descritos no [plano de testes](test-plan.md).
 | P-501 | [`test_rf5_properties.py::test_texto_arbitrario_nunca_quebra`](../tests/property/test_rf5_properties.py) |
 | F-607 | [`test_rf6_stats.py::test_keep_nao_suportado`](../tests/functional/test_rf6_stats.py) |
 | F-710 | [`test_rnf1_limits.py::test_numero_enorme`](../tests/functional/test_rnf1_limits.py) |
-| C-03 | Pendente: aguarda `contract/openapi.json` |
+| F-513 | [`test_rf5_routes.py::test_rota_ou_metodo_invalido`](../tests/functional/test_rf5_routes.py) |
 
 ## RF6
 
@@ -128,35 +126,18 @@ Os casos estão descritos no [plano de testes](test-plan.md).
 
 ## RNF2
 
-| Caso | Teste |
-|---|---|
-| S-01 | Adiado |
-| S-02 | Adiado |
-| S-03 | Adiado |
-| S-04 | Adiado |
-| S-05 | Adiado |
-
-## RNF3
+Cobertura limitada a d6 e d20 (projeto de demonstração).
 
 | Caso | Teste |
 |---|---|
-| L-01 | Adiado |
-| L-02 | Adiado |
+| S-02 | [`test_rnf2_uniformity.py::test_faces_uniformes`](../tests/statistical/test_rnf2_uniformity.py) |
+| S-03 | [`test_rnf2_uniformity.py::test_faces_uniformes`](../tests/statistical/test_rnf2_uniformity.py) |
 
-## RNF4
+## Fora dos requisitos (†)
 
 | Caso | Teste |
 |---|---|
 | SMK-01 | [`test_health.py::test_health_responde_ok`](../tests/smoke/test_health.py) |
-| C-01 | Pendente: aguarda `contract/openapi.json` |
-| C-02 | Pendente: aguarda `contract/openapi.json` |
-| C-03 | Pendente: aguarda `contract/openapi.json` |
-| C-04 | [`test_rnf4_errors.py::test_rota_ou_metodo_invalido`](../tests/contract/test_rnf4_errors.py) |
-
-## Fora dos requisitos (README, †)
-
-| Caso | Teste |
-|---|---|
 | F-801 | [`test_readme_rules.py::test_maiusculas_e_notacao_canonica`](../tests/functional/test_readme_rules.py) |
 | F-802 | [`test_readme_rules.py::test_espacos_ao_redor_do_operador`](../tests/functional/test_readme_rules.py)<br>[`test_readme_rules.py::test_outros_espacos_sao_rejeitados`](../tests/functional/test_readme_rules.py) |
 | F-803 | [`test_readme_rules.py::test_sinal_inicial`](../tests/functional/test_readme_rules.py) |

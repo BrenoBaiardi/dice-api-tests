@@ -10,9 +10,12 @@ rolagem de dados de RPG. Projeto de portfólio de QA.
 - Divergências viram relatos em [docs/bugs/](docs/bugs/README.md), sem ajustar o teste.
 - Casos, técnicas e prioridades estão no [plano de testes](docs/test-plan.md).
 
-Estado atual: RF1 a RF6 e RNF1 automatizados. Uniformidade (RNF2) e carga (RNF3) estão adiadas; a
-comparação de contrato (RNF4) aguarda `contract/openapi.json`. A cobertura está na
+Estado atual: RF1 a RF6, RNF1 e RNF2 automatizados. A cobertura está na
 [matriz de rastreabilidade](docs/traceability.md).
+
+Por ser um projeto de demonstração, a uniformidade das faces (RNF2) tem cobertura limitada: o
+teste qui-quadrado verifica apenas d6 e d20. Desempenho e comparação de contrato estão fora do
+escopo.
 
 O caso F-406 reinicia o container, portanto a suíte completa exige o serviço local do Compose.
 
@@ -21,9 +24,7 @@ O caso F-406 reinicia o container, portanto a suíte completa exige o serviço l
 | Caminho | Conteúdo |
 |---|---|
 | `src/dice_client/` | Cliente HTTP fino |
-| `tests/` | `smoke`, `functional`, `contract`, `property`, `statistical` |
-| `load/` | Scripts k6 |
-| `contract/` | Cópia aprovada do OpenAPI |
+| `tests/` | `smoke`, `functional`, `property`, `statistical` |
 | `docs/` | Plano de testes, rastreabilidade e bugs |
 
 ## Execução
@@ -72,6 +73,4 @@ $env:BASE_URL = "http://localhost:9000"; uv run pytest
 
 ## CI
 
-- [`ci.yml`](.github/workflows/ci.yml): lint, tipos e testes em cada PR e em push na `main`.
-- [`load.yml`](.github/workflows/load.yml): carga, somente por execução manual. Falha enquanto o
-  script não existir (carga adiada).
+[`ci.yml`](.github/workflows/ci.yml): lint, tipos e testes em cada PR e em push na `main`.

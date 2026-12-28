@@ -1,10 +1,10 @@
-# Rastreabilidade: requisitos, casos e testes
+# Traceability: requirements, cases and tests
 
-Os casos estão descritos no [plano de testes](test-plan.md).
+The cases are described in the [test plan](test-plan.md).
 
-## Cobertura por requisito
+## Coverage by requirement
 
-| Requisito | Casos | Automatizados | Sem teste |
+| Requirement | Cases | Automated | Untested |
 |---|---|---|---|
 | RF1 | 11 | 11 | — |
 | RF2 | 11 | 11 | — |
@@ -17,7 +17,7 @@ Os casos estão descritos no [plano de testes](test-plan.md).
 
 ## RF1
 
-| Caso | Teste |
+| Case | Test |
 |---|---|
 | F-101 | [`test_rf1_notation.py::test_expressao_valida`](../tests/functional/test_rf1_notation.py) |
 | F-102 | [`test_rf1_notation.py::test_d20_equivale_a_1d20`](../tests/functional/test_rf1_notation.py) |
@@ -33,7 +33,7 @@ Os casos estão descritos no [plano de testes](test-plan.md).
 
 ## RF2
 
-| Caso | Teste |
+| Case | Test |
 |---|---|
 | F-201 | [`test_rf2_keep.py::test_mantem_as_faces_certas`](../tests/functional/test_rf2_keep.py) |
 | F-202 | [`test_rf2_keep.py::test_mantem_as_faces_certas`](../tests/functional/test_rf2_keep.py) |
@@ -49,7 +49,7 @@ Os casos estão descritos no [plano de testes](test-plan.md).
 
 ## RF3
 
-| Caso | Teste |
+| Case | Test |
 |---|---|
 | F-301 | [`test_rf3_coherence.py::test_resposta_coerente`](../tests/functional/test_rf3_coherence.py) |
 | F-302 | [`test_rf3_coherence.py::test_resposta_coerente`](../tests/functional/test_rf3_coherence.py) |
@@ -58,7 +58,7 @@ Os casos estão descritos no [plano de testes](test-plan.md).
 
 ## RF4
 
-| Caso | Teste |
+| Case | Test |
 |---|---|
 | F-401 | [`test_rf4_reproducibility.py::test_mesma_seed_mesmo_resultado`](../tests/functional/test_rf4_reproducibility.py) |
 | F-402 | [`test_rf4_reproducibility.py::test_seed_devolvida_reproduz`](../tests/functional/test_rf4_reproducibility.py) |
@@ -70,7 +70,7 @@ Os casos estão descritos no [plano de testes](test-plan.md).
 
 ## RF5
 
-| Caso | Teste |
+| Case | Test |
 |---|---|
 | F-109 | [`test_rf1_notation.py::test_sintaxe_invalida`](../tests/functional/test_rf1_notation.py) |
 | F-110 | [`test_rf1_notation.py::test_expressao_vazia`](../tests/functional/test_rf1_notation.py) |
@@ -95,7 +95,7 @@ Os casos estão descritos no [plano de testes](test-plan.md).
 
 ## RF6
 
-| Caso | Teste |
+| Case | Test |
 |---|---|
 | F-601 | [`test_rf6_stats.py::test_valores_exatos`](../tests/functional/test_rf6_stats.py) |
 | F-602 | [`test_rf6_stats.py::test_valores_exatos`](../tests/functional/test_rf6_stats.py) |
@@ -110,7 +110,7 @@ Os casos estão descritos no [plano de testes](test-plan.md).
 
 ## RNF1
 
-| Caso | Teste |
+| Case | Test |
 |---|---|
 | F-608 | [`test_rf6_stats.py::test_keep_tem_precedencia_sobre_limite`](../tests/functional/test_rf6_stats.py) |
 | F-701 | [`test_rnf1_limits.py::test_200_caracteres_em_roll`](../tests/functional/test_rnf1_limits.py)<br>[`test_rnf1_limits.py::test_201_caracteres`](../tests/functional/test_rnf1_limits.py) |
@@ -126,16 +126,16 @@ Os casos estão descritos no [plano de testes](test-plan.md).
 
 ## RNF2
 
-Cobertura limitada a d6 e d20 (projeto de demonstração).
+Coverage limited to d6 and d20 (demonstration project).
 
-| Caso | Teste |
+| Case | Test |
 |---|---|
 | S-02 | [`test_rnf2_uniformity.py::test_faces_uniformes`](../tests/statistical/test_rnf2_uniformity.py) |
 | S-03 | [`test_rnf2_uniformity.py::test_faces_uniformes`](../tests/statistical/test_rnf2_uniformity.py) |
 
-## Fora dos requisitos (†)
+## Outside the requirements (†)
 
-| Caso | Teste |
+| Case | Test |
 |---|---|
 | SMK-01 | [`test_health.py::test_health_responde_ok`](../tests/smoke/test_health.py) |
 | F-801 | [`test_readme_rules.py::test_maiusculas_e_notacao_canonica`](../tests/functional/test_readme_rules.py) |

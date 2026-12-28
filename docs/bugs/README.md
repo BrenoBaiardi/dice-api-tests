@@ -1,27 +1,27 @@
 # Bugs
 
-Um arquivo por divergência entre a API e um requisito: `BUG-NNN-titulo-curto.md`.
-O teste que encontrou a divergência continua falhando até a API ser corrigida.
+One file per divergence between the API and a requirement: `BUG-NNN-short-title.md`.
+The test that found the divergence keeps failing until the API is fixed.
 
-Nenhum bug registrado. Na execução de 2026-12-28 (versão 1.0.0, commit `e174f15`), nenhum teste
-encontrou divergência entre a API e os requisitos.
+No bugs recorded. In the 2026-12-28 run (version 1.0.0, commit `e174f15`), no test found a
+divergence between the API and the requirements.
 
-## Modelo
+## Template
 
 ```markdown
-# BUG-NNN: título
+# BUG-NNN: title
 
-- **Requisito:** RFx / RNFx
-- **Caso / teste:** ID e caminho do teste
-- **Versão do serviço:** valor de GET /health e commit usado no build
-- **Severidade:** alta | média | baixa
+- **Requirement:** RFx / RNFx
+- **Case / test:** ID and test path
+- **Service version:** value from GET /health and commit used in the build
+- **Severity:** high | medium | low
 
-## Passos
-1. Requisição completa (método, rota, cabeçalhos, corpo)
+## Steps
+1. Complete request (method, route, headers, body)
 
-## Esperado
-O que o requisito determina, com a citação.
+## Expected
+What the requirement determines, with the quote.
 
-## Obtido
-Status e corpo da resposta, sem edição.
+## Actual
+Response status and body, unedited.
 ```

@@ -2,7 +2,7 @@ import pytest
 
 from dice_client import DiceClient
 
-pytestmark = [pytest.mark.smoke, pytest.mark.rnf4]
+pytestmark = pytest.mark.smoke
 
 
 def test_health_responde_ok(client: DiceClient) -> None:

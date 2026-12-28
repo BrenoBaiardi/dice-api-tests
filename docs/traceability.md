@@ -1,25 +1,23 @@
-# Rastreabilidade: requisitos, casos e testes
+# Traceability: requirements, cases and tests
 
-Os casos estão descritos no [plano de testes](test-plan.md).
+The cases are described in the [test plan](test-plan.md).
 
-## Cobertura por requisito
+## Coverage by requirement
 
-| Requisito | Casos | Automatizados | Sem teste |
+| Requirement | Cases | Automated | Untested |
 |---|---|---|---|
 | RF1 | 11 | 11 | — |
 | RF2 | 11 | 11 | — |
 | RF3 | 4 | 4 | — |
 | RF4 | 7 | 7 | — |
-| RF5 | 20 | 19 | C-03 |
+| RF5 | 20 | 20 | — |
 | RF6 | 10 | 10 | — |
 | RNF1 | 11 | 11 | — |
-| RNF2 | 5 | 0 | S-01, S-02, S-03, S-04, S-05 |
-| RNF3 | 2 | 0 | L-01, L-02 |
-| RNF4 | 5 | 2 | C-01, C-02, C-03 |
+| RNF2 | 2 | 2 | — |
 
 ## RF1
 
-| Caso | Teste |
+| Case | Test |
 |---|---|
 | F-101 | [`test_rf1_notation.py::test_expressao_valida`](../tests/functional/test_rf1_notation.py) |
 | F-102 | [`test_rf1_notation.py::test_d20_equivale_a_1d20`](../tests/functional/test_rf1_notation.py) |
@@ -35,7 +33,7 @@ Os casos estão descritos no [plano de testes](test-plan.md).
 
 ## RF2
 
-| Caso | Teste |
+| Case | Test |
 |---|---|
 | F-201 | [`test_rf2_keep.py::test_mantem_as_faces_certas`](../tests/functional/test_rf2_keep.py) |
 | F-202 | [`test_rf2_keep.py::test_mantem_as_faces_certas`](../tests/functional/test_rf2_keep.py) |
@@ -51,7 +49,7 @@ Os casos estão descritos no [plano de testes](test-plan.md).
 
 ## RF3
 
-| Caso | Teste |
+| Case | Test |
 |---|---|
 | F-301 | [`test_rf3_coherence.py::test_resposta_coerente`](../tests/functional/test_rf3_coherence.py) |
 | F-302 | [`test_rf3_coherence.py::test_resposta_coerente`](../tests/functional/test_rf3_coherence.py) |
@@ -60,7 +58,7 @@ Os casos estão descritos no [plano de testes](test-plan.md).
 
 ## RF4
 
-| Caso | Teste |
+| Case | Test |
 |---|---|
 | F-401 | [`test_rf4_reproducibility.py::test_mesma_seed_mesmo_resultado`](../tests/functional/test_rf4_reproducibility.py) |
 | F-402 | [`test_rf4_reproducibility.py::test_seed_devolvida_reproduz`](../tests/functional/test_rf4_reproducibility.py) |
@@ -72,7 +70,7 @@ Os casos estão descritos no [plano de testes](test-plan.md).
 
 ## RF5
 
-| Caso | Teste |
+| Case | Test |
 |---|---|
 | F-109 | [`test_rf1_notation.py::test_sintaxe_invalida`](../tests/functional/test_rf1_notation.py) |
 | F-110 | [`test_rf1_notation.py::test_expressao_vazia`](../tests/functional/test_rf1_notation.py) |
@@ -93,11 +91,11 @@ Os casos estão descritos no [plano de testes](test-plan.md).
 | P-501 | [`test_rf5_properties.py::test_texto_arbitrario_nunca_quebra`](../tests/property/test_rf5_properties.py) |
 | F-607 | [`test_rf6_stats.py::test_keep_nao_suportado`](../tests/functional/test_rf6_stats.py) |
 | F-710 | [`test_rnf1_limits.py::test_numero_enorme`](../tests/functional/test_rnf1_limits.py) |
-| C-03 | Pendente: aguarda `contract/openapi.json` |
+| F-513 | [`test_rf5_routes.py::test_rota_ou_metodo_invalido`](../tests/functional/test_rf5_routes.py) |
 
 ## RF6
 
-| Caso | Teste |
+| Case | Test |
 |---|---|
 | F-601 | [`test_rf6_stats.py::test_valores_exatos`](../tests/functional/test_rf6_stats.py) |
 | F-602 | [`test_rf6_stats.py::test_valores_exatos`](../tests/functional/test_rf6_stats.py) |
@@ -112,7 +110,7 @@ Os casos estão descritos no [plano de testes](test-plan.md).
 
 ## RNF1
 
-| Caso | Teste |
+| Case | Test |
 |---|---|
 | F-608 | [`test_rf6_stats.py::test_keep_tem_precedencia_sobre_limite`](../tests/functional/test_rf6_stats.py) |
 | F-701 | [`test_rnf1_limits.py::test_200_caracteres_em_roll`](../tests/functional/test_rnf1_limits.py)<br>[`test_rnf1_limits.py::test_201_caracteres`](../tests/functional/test_rnf1_limits.py) |
@@ -128,35 +126,18 @@ Os casos estão descritos no [plano de testes](test-plan.md).
 
 ## RNF2
 
-| Caso | Teste |
+Coverage limited to d6 and d20 (demonstration project).
+
+| Case | Test |
 |---|---|
-| S-01 | Adiado |
-| S-02 | Adiado |
-| S-03 | Adiado |
-| S-04 | Adiado |
-| S-05 | Adiado |
+| S-02 | [`test_rnf2_uniformity.py::test_faces_uniformes`](../tests/statistical/test_rnf2_uniformity.py) |
+| S-03 | [`test_rnf2_uniformity.py::test_faces_uniformes`](../tests/statistical/test_rnf2_uniformity.py) |
 
-## RNF3
+## Outside the requirements (†)
 
-| Caso | Teste |
-|---|---|
-| L-01 | Adiado |
-| L-02 | Adiado |
-
-## RNF4
-
-| Caso | Teste |
+| Case | Test |
 |---|---|
 | SMK-01 | [`test_health.py::test_health_responde_ok`](../tests/smoke/test_health.py) |
-| C-01 | Pendente: aguarda `contract/openapi.json` |
-| C-02 | Pendente: aguarda `contract/openapi.json` |
-| C-03 | Pendente: aguarda `contract/openapi.json` |
-| C-04 | [`test_rnf4_errors.py::test_rota_ou_metodo_invalido`](../tests/contract/test_rnf4_errors.py) |
-
-## Fora dos requisitos (README, †)
-
-| Caso | Teste |
-|---|---|
 | F-801 | [`test_readme_rules.py::test_maiusculas_e_notacao_canonica`](../tests/functional/test_readme_rules.py) |
 | F-802 | [`test_readme_rules.py::test_espacos_ao_redor_do_operador`](../tests/functional/test_readme_rules.py)<br>[`test_readme_rules.py::test_outros_espacos_sao_rejeitados`](../tests/functional/test_readme_rules.py) |
 | F-803 | [`test_readme_rules.py::test_sinal_inicial`](../tests/functional/test_readme_rules.py) |
